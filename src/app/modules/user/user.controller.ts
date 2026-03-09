@@ -37,8 +37,8 @@ const createDoctor = catchAsync(async (req: Request, res: Response) => {
 });
 
 const getAllFromDB = catchAsync(async (req: Request, res: Response) => {
-   const filters = pick(req.query, userFilterableFields);
-   const options = pick(req.query, ["page", "limit", "sortBy", "sortOrder"]);
+   const filters = pickOptions(req.query, userFilterableFields);
+   const options = pickOptions(req.query, ["page", "limit", "sortBy", "sortOrder"]);
    const result = await UserService.getAllFromDB(filters, options);
    sendResponse(res, {
       statusCode: 200,

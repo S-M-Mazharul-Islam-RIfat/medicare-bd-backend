@@ -2,6 +2,8 @@ import { prisma } from "../../shared/prisma";
 import bcrypt from "bcryptjs";
 import { UserStatus } from "../../../generated/prisma/enums";
 import { jwtHelper } from "../../utils/jwtHelper";
+import ApiError from "../../errors/ApiError";
+import httpStatus from 'http-status';
 
 const login = async (payload: { email: string, password: string }) => {
    const user = await prisma.user.findUniqueOrThrow({
@@ -14,7 +16,7 @@ const login = async (payload: { email: string, password: string }) => {
    const isCorrectPassword = await bcrypt.compare(payload.password, user.password);
 
    if (!isCorrectPassword) {
-      throw new Error("Password is incorrect");
+      throw new ApiError(httpStatus.BAD_REQUEST, "Password is incorrect");
    }
 
    const accessToken = jwtHelper.generateToken({ email: user.email, role: user.email }, "abcd", "1h");
@@ -23,7 +25,7 @@ const login = async (payload: { email: string, password: string }) => {
    return {
       accessToken,
       refreshToken,
-      needPasswordChange: user.needPasswordChnage
+      needPasswordChange: user.needPasswordChange
    };
 
 }

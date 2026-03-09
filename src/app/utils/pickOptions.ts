@@ -1,4 +1,4 @@
-const pick = <T extends Record<string, unknown>, k extends keyof T>(obj: T, keys: k[]): Partial<T> => {
+const pickOptions = <T extends Record<string, unknown>, k extends keyof T>(obj: T, keys: k[]): Partial<T> => {
    const finalObject: Partial<T> = {};
 
    for (const key of keys) {

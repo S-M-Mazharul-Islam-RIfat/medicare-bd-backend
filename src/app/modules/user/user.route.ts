@@ -1,4 +1,4 @@
-import express from "express";
+import express, { NextFunction, Request, Response } from "express";
 import { UserController } from "./user.controller";
 import { UserValidation } from "./user.validation";
 import { validateRequest } from "../../middlewares/validateRequest";

@@ -3,7 +3,7 @@ import { prisma } from "../../shared/prisma";
 import bcrypt from "bcryptjs";
 import { fileUploader } from "../../utils/fileUploader";
 import { paginationHelper } from "../../utils/paginationHelper";
-import { Prisma, UserRole } from "../../../generated/prisma/client";
+import { Admin, Doctor, Prisma, UserRole } from "../../../generated/prisma/client";
 import { userSearchableFields } from "./user.constant";
 
 const createPatient = async (req: Request) => {
